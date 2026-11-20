@@ -160,6 +160,15 @@ check("drift: map's InMemoryUnitOfWork is exported", "InMemoryUnitOfWork" in rea
 check("drift: coverage bar", "if not missing:" in cov and "n >= need" not in cov
       and "int(m[1]) >= int(m[2])" not in read(".claude/hooks/precheck.py") and "no scenario-count minimum" in skill
       and "need no scenario" in skill and "change under `apps/docs`" in skill and "still gets its scenario" not in skill)
+def _deps(p):
+    d = json.load(open(os.path.join(ROOT, "packages/axc", p, "package.json")))
+    return {**d.get("dependencies", {}), **d.get("devDependencies", {})}
+check("drift: map's domain-seedwork importers match package.json",
+      sorted(p for p in os.listdir(os.path.join(ROOT, "packages/axc"))
+             if os.path.exists(os.path.join(ROOT, "packages/axc", p, "package.json")) and "@cellix/domain-seedwork" in _deps(p))
+      == ["domain", "persistence"] and "`@cellix/domain-seedwork` (domain, persistence only)" in skill)
+check("cards: TS2307 on a @cellix module gets the not-found fix",
+      any("ServiceError('<ENTITY>_NOT_FOUND'" in h for h in __import__("_common").fix_hints("error TS2307: Cannot find module '@cellix/domain-seedwork/repository'")))
 check("drift: healthcheck.feature excluded", '"healthcheck.feature"' in cov and "not `healthcheck.feature`" in skill)
 check("drift: CLAUDE.md plan-per-batch line points at the map's write order",
       "one batch at a time (the map's write order)" in read("AGENTS.md")

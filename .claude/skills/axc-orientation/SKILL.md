@@ -256,8 +256,8 @@ properties), `verbatimModuleSyntax` (type-only imports need `import type`).
 
 `hono`, `@azure/functions`, `@marplex/hono-azurefunc-adapter` (rest); `vitest` via
 `@cellix/config-vitest`; `@serenity-js/*`, `@cucumber/cucumber` (acceptance);
-`@cellix/domain-seedwork`, `@cellix/mongoose-seedwork`, `mongodb-memory-server-core`
-(service-mongoose). Cross-layer imports (`@axc/domain`, `@axc/persistence`) are already
+`@cellix/domain-seedwork` (domain, persistence only); `@cellix/mongoose-seedwork`,
+`mongodb-memory-server-core` (service-mongoose). Cross-layer imports (`@axc/domain`, `@axc/persistence`) are already
 declared where allowed.
 
 `@cellix/domain-seedwork` is imported by subpath (there is no root export). This table is its

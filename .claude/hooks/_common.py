@@ -162,6 +162,7 @@ FIX_HINTS = [
     (r"TS1294", "erasableSyntaxOnly: no enum, namespace or constructor parameter properties. Declare the field and assign it in the constructor body; use a string-literal union for an enum."),
     (r"TS2305: Module '\"@axc/", "That name is not exported from the package root: export it from that package's src/index.ts (the only entry other layers and knip see)."),
     (r"TS2305: Module '\"@cellix/", "Wrong seedwork import: use the subpath table in the axc-orientation map."),
+    (r"TS2307: Cannot find module '@cellix/", "Only domain and persistence depend on @cellix/domain-seedwork. For a missing entity, getById returns undefined and the service throws ServiceError('<ENTITY>_NOT_FOUND', ...)."),
     (r"TS2339: Property '\w+' does not exist on type 'ApplicationServices'", "Add the member to the ApplicationServices interface and to the factory object in application-services src/index.ts."),
     (r"TS4114", "noImplicitOverride: write override on a member that overrides a base-class member."),
     (r"TS6133", "Unused declaration: delete it (prefix an unused parameter with _)."),
