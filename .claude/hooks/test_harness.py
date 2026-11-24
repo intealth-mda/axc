@@ -169,6 +169,8 @@ check("drift: map's domain-seedwork importers match package.json",
       == ["domain", "persistence"] and "`@cellix/domain-seedwork` (domain, persistence only)" in skill)
 check("cards: TS2307 on a @cellix module gets the not-found fix",
       any("ServiceError('<ENTITY>_NOT_FOUND'" in h for h in __import__("_common").fix_hints("error TS2307: Cannot find module '@cellix/domain-seedwork/repository'")))
+check("drift: map's command type is unexported (knip rejects an unused export)",
+      "no `export`:\n  only the service file uses it" in skill and "Unused exported types" in read(".claude/hooks/_common.py"))
 check("drift: healthcheck.feature excluded", '"healthcheck.feature"' in cov and "not `healthcheck.feature`" in skill)
 check("drift: CLAUDE.md plan-per-batch line points at the map's write order",
       "one batch at a time (the map's write order)" in read("AGENTS.md")

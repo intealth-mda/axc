@@ -93,7 +93,8 @@ own unit test (rest is test-wired too).
   `changeX(…, now)`. The domain never reads a clock or a random source, so its tests are
   deterministic.
 - **Typed domain.** `unknown` stops at the service. Each use case takes a typed command
-  (`interface ChangeXCommand { readonly status: string; … }`, as CellixJS does); the service
+  (`interface ChangeXCommand { readonly status: string; … }`, as CellixJS does; no `export`:
+  only the service file uses it, and knip rejects an unused export); the service
   narrows the request body to it field by field (`typeof v === 'string'`, else
   `ServiceError('INVALID_REQUEST', …, [{ field, message }])`) and narrows a status string with
   the value-objects type guard. Domain constructors, factories, methods and value objects take
