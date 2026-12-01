@@ -1,3 +1,10 @@
+import type { CourseEntityReference, EnrollmentRequestEntityReference } from '@axc/domain';
+import { courseSeed, InMemoryCourseRepository, InMemoryEnrollmentRequestRepository } from '@axc/persistence';
+import { type CoursePage, type CourseSearchQuery, courseService } from './courses.ts';
+import { type EnrollmentListQuery, enrollmentRequestService } from './enrollment-requests.ts';
+
+export { type ErrorDetail, ServiceError, type ServiceErrorCode } from './service-error.ts';
+export type { CourseEntityReference, CoursePage, CourseSearchQuery, EnrollmentListQuery, EnrollmentRequestEntityReference };
 export const HEALTH_SERVICE_NAME = 'agentCourses-api' as const;
 export const HEALTH_PROJECT_CODE = 'axc' as const;
 
@@ -19,6 +26,8 @@ export interface ApplicationServices {
 	health: {
 		getStatus(): HealthStatus;
 	};
+	courses: ReturnType<typeof courseService>;
+	enrollmentRequests: ReturnType<typeof enrollmentRequestService>;
 }
 
 export interface ApplicationServicesFactory {
@@ -36,8 +45,13 @@ export function resolveEnvironment(nodeEnv: string | undefined): HealthEnvironme
 }
 
 export function buildApplicationServicesFactory(context: ApiContext): ApplicationServicesFactory {
+	const courseRepo = new InMemoryCourseRepository(courseSeed);
+	const courses = courseService(courseRepo);
+	const enrollmentRequests = enrollmentRequestService(courseRepo, new InMemoryEnrollmentRequestRepository());
 	const forRequest = (): Promise<ApplicationServices> =>
 		Promise.resolve({
+			courses,
+			enrollmentRequests,
 			health: {
 				getStatus(): HealthStatus {
 					return {
