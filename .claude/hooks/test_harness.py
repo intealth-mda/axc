@@ -169,6 +169,10 @@ check("drift: map's domain-seedwork importers match package.json",
       == ["domain", "persistence"] and "`@cellix/domain-seedwork` (domain, persistence only)" in skill)
 check("cards: TS2307 on a @cellix module gets the not-found fix",
       any("ServiceError('<ENTITY>_NOT_FOUND'" in h for h in __import__("_common").fix_hints("error TS2307: Cannot find module '@cellix/domain-seedwork/repository'")))
+check("cards: biome non-null and useAwait get their fix; TS2305 on @axc points at the failed build first",
+      [len(__import__("_common").fix_hints(t)) for t in ("  × Forbidden non-null assertion.", "  × This async function lacks an await expression.")] == [1, 1]
+      and "build or lint failed above" in __import__("_common").fix_hints("error TS2305: Module '\"@axc/persistence\"' has no exported member 'X'.")[0])
+check("drift: map names the two biome rules that fail builds", "`!` non-null assertion" in skill and "no `await`" in skill)
 check("drift: map's command type is unexported (knip rejects an unused export)",
       "no `export`:\n  only the service file uses it" in skill and "Unused exported types" in read(".claude/hooks/_common.py"))
 check("drift: healthcheck.feature excluded", '"healthcheck.feature"' in cov and "not `healthcheck.feature`" in skill)

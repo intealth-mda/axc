@@ -252,6 +252,9 @@ summary.
 `T | undefined`), `noPropertyAccessFromIndexSignature` (index-signature keys need
 `obj['k']`), `erasableSyntaxOnly` (no `enum`, `namespace`, or constructor parameter
 properties), `verbatimModuleSyntax` (type-only imports need `import type`).
+Biome also rejects, tests included, the `!` non-null assertion (narrow instead:
+`if (!x) throw new Error('…')`) and an `async` function with no `await` (drop `async`, return
+`Promise.resolve(…)`).
 
 ## Already available (no lockfile change needed)
 

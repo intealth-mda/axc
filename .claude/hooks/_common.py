@@ -160,7 +160,7 @@ def no_behavior_task(root):
 FIX_HINTS = [
     (r"TS2345: Argument of type 'Expectation<", "Serenity: a string answer takes includes(s); contain(x) is for an array answer."),
     (r"TS1294", "erasableSyntaxOnly: no enum, namespace or constructor parameter properties. Declare the field and assign it in the constructor body; use a string-literal union for an enum."),
-    (r"TS2305: Module '\"@axc/", "That name is not exported from the package root: export it from that package's src/index.ts (the only entry other layers and knip see)."),
+    (r"TS2305: Module '\"@axc/", "If that package's own build or lint failed above, fix that first: a failed build emits no dist, so every name looks unexported. Otherwise export the name from that package's src/index.ts (the only entry other layers and knip see)."),
     (r"TS2305: Module '\"@cellix/", "Wrong seedwork import: use the subpath table in the axc-orientation map."),
     (r"TS2307: Cannot find module '@cellix/", "Only domain and persistence depend on @cellix/domain-seedwork. For a missing entity, getById returns undefined and the service throws ServiceError('<ENTITY>_NOT_FOUND', ...)."),
     (r"TS2339: Property '\w+' does not exist on type 'ApplicationServices'", "Add the member to the ApplicationServices interface and to the factory object in application-services src/index.ts."),
@@ -168,6 +168,8 @@ FIX_HINTS = [
     (r"TS6133", "Unused declaration: delete it (prefix an unused parameter with _)."),
     (r"TS7030", "noImplicitReturns: every code path returns; end the function with a return or a throw."),
     (r"TS2375|TS2379", "exactOptionalPropertyTypes: omit an undefined optional key with ...(v === undefined ? {} : { k: v }), or type the property T | undefined."),
+    (r"Forbidden non-null assertion", "Biome forbids !: narrow with a guard (if (!x) throw new Error('...')) or use ?. / ??."),
+    (r"async function lacks an await", "Biome useAwait: drop async and return Promise.resolve(value), or await something."),
     (r"Unused exported types?|Unused exports?", "knip: nothing imports that export. Drop export when only its own file uses it; otherwise import it where needed."),
 ]
 
