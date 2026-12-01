@@ -87,7 +87,9 @@ own unit test (rest is test-wired too).
   `code` is a string-literal union. rest maps code to status once (`Record<Code, 400 | 404 | 409>`)
   in `app.onError` and returns `{ error: { code, message, details } }`. A body that is not
   valid JSON goes through the same path as a 400. Define `ServiceError` once in
-  application-services and export it; later capabilities add codes to it.
+  application-services and export it; later capabilities add codes to it. Like every class
+  here it declares `readonly code` and `details` in the class body and assigns them in the
+  constructor: `erasableSyntaxOnly` rejects `constructor(readonly code …)`.
 - **Ids and time.** The service creates them (`randomUUID()` from `node:crypto`,
   `new Date().toISOString()`) and passes them in: `getNewInstance(id, input, now)`,
   `changeX(…, now)`. The domain never reads a clock or a random source, so its tests are
