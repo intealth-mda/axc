@@ -2,6 +2,26 @@
 version: v1.25.1
 # ignores vulnerabilities until expiry date; change duration by modifying expiry date
 ignore:
+  SNYK-JS-HTTPPROXYMIDDLEWARE-23188842:
+    - '*':
+        reason: Fixed only in http-proxy-middleware 4.2.2; the only path is webpack-dev-server 5 under @docusaurus/core (docs site dev server, devDependency), which requires 2.x (pinned to 2.0.12, which fixes SNYK-JS-HTTPPROXYMIDDLEWARE-23188845). Review by 2026-12-31 (checked 2026-12-01).
+        expires: 2026-12-31T00:00:00.000Z
+        created: 2026-12-01T00:00:00.000Z
+  SNYK-JS-MONGODB-22958511:
+    - '*':
+        reason: Snyk lists mongodb 7.9.1 as the only fixed version; mongoose 8 (service-mongoose, vendored mongoose-seedwork), mongodb-memory-server 10 and vendored @cellix/serenity-framework require mongodb 6.x, and mongoose 9 is a major upgrade of vendored packages/cellix. Review by 2026-12-31 (checked 2026-12-01).
+        expires: 2026-12-31T00:00:00.000Z
+        created: 2026-12-01T00:00:00.000Z
+  SNYK-JS-MONGODB-22958515:
+    - '*':
+        reason: Snyk lists mongodb 7.9.1 as the only fixed version; mongoose 8 (service-mongoose, vendored mongoose-seedwork), mongodb-memory-server 10 and vendored @cellix/serenity-framework require mongodb 6.x, and mongoose 9 is a major upgrade of vendored packages/cellix. Review by 2026-12-31 (checked 2026-12-01).
+        expires: 2026-12-31T00:00:00.000Z
+        created: 2026-12-01T00:00:00.000Z
+  SNYK-JS-PICOMATCH-23050693:
+    - '*':
+        reason: No upgrade or patch available (picomatch 4.0.7 is the latest release, 2.x has no fix; checked 2026-12-01). All paths are dev and docs tooling (vitest, fast-glob, micromatch under serenity-js, chokidar under docusaurus) matching repo-authored globs. Review by 2026-12-31.
+        expires: 2026-12-31T00:00:00.000Z
+        created: 2026-12-01T00:00:00.000Z
   SNYK-JS-FLAT-22148819:
     - '*':
         reason: No upgrade or patch available. Only path is webpack-merge (5.10.0 and 6.0.1) under @docusaurus/core and @docusaurus/types, i.e. the docs site build (devDependency); flat 6 is ESM-only and webpack-merge requires it as CJS. Build input is repo-authored config. Review by 2026-12-31 (checked 2026-11-03).
